@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knapsack Visualizer (Greedy vs DP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app-shell container">
+    <header class="hero">
+      <h1>Knapsack Visualizer</h1>
+      <p>Compare <span>Greedy (Fractional)</span> vs <span>Dynamic Programming (0/1)</span> in one interactive view.</p>
+    </header>
+
+    <section class="card input-card">
+      <h2>Input</h2>
+      <div class="form-grid">
+        <label>
+          Weights (comma separated)
+          <input id="weightsInput" type="text" placeholder="10,20,30" />
+        </label>
+        <label>
+          Values (comma separated)
+          <input id="valuesInput" type="text" placeholder="60,100,120" />
+        </label>
+        <label>
+          Capacity
+          <input id="capacityInput" type="number" min="1" placeholder="50" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="solveBtn" class="btn primary">Solve</button>
+        <button id="sampleBtn" class="btn ghost">Load Sample Case 1</button>
+        <button id="edgeSampleBtn" class="btn ghost">Load Edge Case</button>
+        <button id="resetBtn" class="btn danger">Reset</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Computing optimal selections...</p>
+    </section>
+
+    <section class="results-grid">
+      <article id="greedyCard" class="card result-card">
+        <h3>Greedy Result (Fractional)</h3>
+        <div id="greedyContent" class="result-content muted">Run solver to view result.</div>
+      </article>
+
+      <article id="dpCard" class="card result-card">
+        <h3>DP Result (0/1 Knapsack)</h3>
+        <div id="dpContent" class="result-content muted">Run solver to view result.</div>
+      </article>
+    </section>
+
+    <section class="card complexity-card">
+      <h2>Time Complexity</h2>
+      <div class="complexity-grid">
+        <div class="complexity-item">
+          <strong>Greedy (Fractional):</strong> O(n log n)
+        </div>
+        <div class="complexity-item">
+          <strong>Dynamic Programming (0/1):</strong> O(n x capacity)
+        </div>
+      </div>
+    </section>
+
+    <section class="card viz-card">
+      <h2>Visualization</h2>
+      <div class="viz-grid">
+        <div>
+          <h4>Greedy Sorting by Value/Weight Ratio</h4>
+          <div id="ratioList" class="ratio-list"></div>
+          <h4>Greedy Step-by-Step</h4>
+          <div class="step-controls">
+            <button id="greedyStartBtn" class="btn ghost control-btn">Start</button>
+            <button id="greedyPauseBtn" class="btn ghost control-btn">Pause</button>
+            <button id="greedyResumeBtn" class="btn ghost control-btn">Resume</button>
+            <button id="greedyNextBtn" class="btn ghost control-btn">Next Step</button>
+            <button id="greedyFastBtn" class="btn ghost control-btn">Fast Forward</button>
+          </div>
+          <p id="greedySpeedStatus" class="speed-status">Speed: Normal</p>
+          <ul id="greedySteps" class="steps-list"></ul>
+        </div>
+        <div>
+          <h4>DP Table</h4>
+          <div id="dpTableWrap" class="table-wrap dp-table-container"></div>
+          <h4>DP Step-by-Step</h4>
+          <div class="step-controls">
+            <button id="dpStartBtn" class="btn ghost control-btn">Start</button>
+            <button id="dpPauseBtn" class="btn ghost control-btn">Pause</button>
+            <button id="dpResumeBtn" class="btn ghost control-btn">Resume</button>
+            <button id="dpNextBtn" class="btn ghost control-btn">Next Step</button>
+            <button id="dpFastBtn" class="btn ghost control-btn">Fast Forward</button>
+          </div>
+          <p id="dpSpeedStatus" class="speed-status">Speed: Normal</p>
+          <ul id="dpSteps" class="steps-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card compare-card">
+      <h2>Comparison</h2>
+      <div id="comparisonText" class="comparison-text">
+        Enter inputs and click Solve to generate explanation.
+      </div>
+    </section>
+
+    <section class="card explain-card">
+      <h2>Understanding the Algorithms</h2>
+      <div class="comparison-text">
+        <strong>Why Greedy works for Fractional Knapsack:</strong> In fractional knapsack, we can take partial items, so choosing by highest value/weight ratio is optimal.<br><br>
+        <strong>Why Greedy fails for 0/1 Knapsack:</strong> In 0/1 knapsack, items are indivisible. A locally best ratio item can block a better full-item combination.<br><br>
+        <strong>Why Dynamic Programming is optimal:</strong> DP checks include/exclude choices for each item and capacity, guaranteeing the best possible 0/1 result.
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
